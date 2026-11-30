@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>[13주차 3차시] 수익성과 듀퐁 분석 | 수원대학교 회계원리</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; }
+    .slide-page { display: none; }
+    .slide-page.active { display: flex; animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .page-btn.active { background-color: #2563eb !important; color: white !important; font-weight: bold; border-color: #1d4ed8 !important; }
+    /* 장부·표 공통 */
+    .tb td, .tb th { border: 1px solid #e2e8f0; padding: 4px 6px; }
+    .tb td.n { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ws td, .ws th { padding: 3px 3px; letter-spacing: -0.03em; }
+    .ws td.n { font-size: 9.5px; }
+    @media print { .ws { font-size: 8px !important; } }
+    .tacc { border-collapse: collapse; width: 100%; font-size: 11px; }
+    .tacc caption { font-weight: 700; padding-bottom: 2px; border-bottom: 2px solid #334155; }
+    .tacc td { padding: 2px 6px; vertical-align: top; }
+    .tacc td.l { border-right: 2px solid #334155; }
+    .tacc td.n { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tacc tr.sum td { border-top: 1px solid #94a3b8; font-weight: 700; }
+    .je { border-collapse: collapse; width: 100%; font-size: 11px; }
+    .je td { padding: 2px 6px; }
+    .je td.n { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+    .je td.cr { padding-left: 22px; }
+    .je tr.sep td { border-top: 1px dashed #cbd5e1; }
+    .fig img { width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .bar { height: 10px; border-radius: 4px; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 10mm 12mm; }
+      body { background-color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; padding: 0 !important; }
+      header, .no-print, #top-nav-controller { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .slide-page { display: block !important; opacity: 1 !important; page-break-after: always !important; break-after: page !important; min-height: 180mm !important; margin-bottom: 0 !important; border: 1px solid #cbd5e1 !important; border-radius: 12px !important; padding: 24px 28px !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- 1. 고정 상단 헤더 & 슬라이드 네비게이션 바 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 flex justify-between items-center h-12">
+      <div class="flex items-center gap-2">
+        <a href="../index.html" class="bg-blue-900 text-white text-[11px] px-2 py-0.5 rounded-full font-bold hover:bg-blue-800">수원대 회계원리</a>
+        <h1 class="font-bold text-slate-800 text-xs sm:text-sm">13주차 3차시: 수익성과 듀퐁 분석</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1 rounded border border-slate-300 transition flex items-center gap-1">
+          <i class="fa-solid fa-print"></i> PDF/인쇄
+        </button>
+      </div>
+    </div>
+
+    <!-- 상단 1~10 퀵 이동 버튼 바 -->
+    <div id="top-nav-controller" class="border-t border-slate-100 bg-slate-50/95 py-2 px-4 shadow-inner">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+        <button onclick="prevPage()" class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg border border-slate-300 transition flex items-center gap-1 shrink-0">
+          <i class="fa-solid fa-chevron-left text-[10px]"></i> <span class="hidden sm:inline">이전</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto py-0.5 px-1 max-w-full">
+          <button onclick="goToPage(1)" class="page-btn active w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">1</button>
+          <button onclick="goToPage(2)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">2</button>
+          <button onclick="goToPage(3)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">3</button>
+          <button onclick="goToPage(4)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">4</button>
+          <button onclick="goToPage(5)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">5</button>
+          <button onclick="goToPage(6)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">6</button>
+          <button onclick="goToPage(7)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">7</button>
+          <button onclick="goToPage(8)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">8</button>
+          <button onclick="goToPage(9)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">9</button>
+          <button onclick="goToPage(10)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">10</button>
+        </div>
+
+        <button onclick="nextPage()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-1 shrink-0">
+          <span class="hidden sm:inline">다음</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 슬라이드 본문 컨테이너 -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-4 flex flex-col justify-center">
+
+    <!-- Slide 1: 표지 -->
+    <div class="slide-page active bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-1">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 01 / 10</span>
+        <span>수원대학교 경영공학대학</span>
+      </div>
+      <div class="text-center my-auto py-6">
+        <div class="inline-block p-4 bg-violet-50 text-violet-700 rounded-2xl mb-3 shadow-inner">
+          <i class="fa-solid fa-coins text-4xl"></i>
+        </div>
+        <span class="text-xs font-bold text-violet-700 tracking-wider block mb-1">CH.15 재무제표분석</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">3차시: 수익성과 듀퐁 분석: 얼마나, 어떻게 벌었나</h2>
+        <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
+          광교유통은 2026년에 <strong>3,600,000원</strong>을 벌었습니다. 많이 번 걸까요?<br>매출·자산·자본 대비 이익률을 재고, <strong>ROE를 세 조각으로 쪼개는 듀퐁 분석</strong>으로 "어떻게" 벌었는지 알아봅니다.
+        </p>
+      </div>
+      <div class="text-center text-xs text-slate-400 border-t pt-3">
+        상단 퀵 버튼(1~10) 또는 키보드 방향키(←, →)로 이동할 수 있습니다.
+      </div>
+    </div>
+
+    <!-- Slide 2: 학습 목표 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-2">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 02 / 10</span>
+        <span>학습 목표 (50분 설계)</span>
+      </div>
+      <div class="my-auto">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-5 flex items-center gap-2">
+          <i class="fa-solid fa-bullseye text-blue-600"></i> 이번 3차시 핵심 학습 목표
+        </h3>
+        <div class="grid sm:grid-cols-3 gap-3.5">
+          <div class="p-4 bg-slate-50 border rounded-xl hover:border-blue-400 transition">
+            <span class="w-6 h-6 rounded bg-violet-600 text-white font-bold flex items-center justify-center text-xs mb-2">1</span>
+            <h4 class="font-bold text-slate-800 text-xs sm:text-sm mb-1">이익률 3단계</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">매출총이익률·영업이익률·매출액순이익률을 계산하고 각 단계에서 무엇이 빠져나갔는지 설명한다.</p>
+          </div>
+          <div class="p-4 bg-slate-50 border rounded-xl hover:border-blue-400 transition">
+            <span class="w-6 h-6 rounded bg-violet-600 text-white font-bold flex items-center justify-center text-xs mb-2">2</span>
+            <h4 class="font-bold text-slate-800 text-xs sm:text-sm mb-1">ROA와 ROE</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">평균 총자산·평균 자기자본으로 ROA·ROE를 계산하고 ROE가 ROA보다 큰 이유를 설명한다.</p>
+          </div>
+          <div class="p-4 bg-slate-50 border rounded-xl hover:border-blue-400 transition">
+            <span class="w-6 h-6 rounded bg-violet-600 text-white font-bold flex items-center justify-center text-xs mb-2">3</span>
+            <h4 class="font-bold text-slate-800 text-xs sm:text-sm mb-1">듀퐁 분석</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">ROE = 순이익률 × 총자산회전율 × 재무레버리지로 분해해 이익의 원천을 진단하고 비율분석의 한계를 이해한다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>수익성·듀퐁 분석</span><span>교재 Ch.15</span>
+      </div>
+    </div>
+
+    <!-- Slide 3: 이익률 3단계 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-3">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 03 / 10</span>
+        <span>이익률 3단계</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-stairs text-violet-600"></i> 매출 100원이 이익이 되기까지 — 계단마다 무엇이 빠지나
+        </h3>
+        <div class="space-y-1.5 text-[11px]"><div class="flex items-center gap-2"><span class="w-20 text-right font-bold">매출액</span><div class="flex-1 bg-slate-100 rounded"><div class="bg-slate-700 h-6 rounded text-white text-[10px] font-bold flex items-center px-2" style="width:100.0%">100.0%</div></div><span class="w-24 text-right font-mono">40,000,000</span></div><div class="flex items-center gap-2"><span class="w-20 text-right font-bold">매출총이익</span><div class="flex-1 bg-slate-100 rounded"><div class="bg-violet-400 h-6 rounded text-white text-[10px] font-bold flex items-center px-2" style="width:37.0%">37.0%</div></div><span class="w-24 text-right font-mono">14,800,000</span></div><div class="flex items-center gap-2"><span class="w-20 text-right font-bold">영업이익</span><div class="flex-1 bg-slate-100 rounded"><div class="bg-violet-600 h-6 rounded text-white text-[10px] font-bold flex items-center px-2" style="width:9.5%">9.5%</div></div><span class="w-24 text-right font-mono">3,800,000</span></div><div class="flex items-center gap-2"><span class="w-20 text-right font-bold">당기순이익</span><div class="flex-1 bg-slate-100 rounded"><div class="bg-violet-800 h-6 rounded text-white text-[10px] font-bold flex items-center px-2" style="width:9.0%">9.0%</div></div><span class="w-24 text-right font-mono">3,600,000</span></div></div>
+        <div class="grid sm:grid-cols-3 gap-2 text-[11px]">
+          <div class="p-2.5 bg-white border rounded-lg"><strong class="text-violet-800">매출총이익률 37.0%</strong><br>= 매출총이익 ÷ 매출액. 상품을 얼마나 <strong>싸게 사서 비싸게 파나</strong>(가격 결정력). 10주차의 이마트 31.4% vs 신세계 60.5%를 떠올리세요.</div>
+          <div class="p-2.5 bg-white border rounded-lg"><strong class="text-violet-800">영업이익률 9.5%</strong><br>= 영업이익 ÷ 매출액. 급여·임차료 등 <strong>판관비까지 빼고</strong> 본업에서 남긴 몫. 본업의 실력을 가장 잘 보여 줍니다.</div>
+          <div class="p-2.5 bg-white border rounded-lg"><strong class="text-violet-800">매출액순이익률 9.0%</strong><br>= 당기순이익 ÷ 매출액(3주차). 이자·처분손익 등 <strong>영업 외 항목까지</strong> 반영한 최종 몫. 일회성 이익이 섞일 수 있습니다.</div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>영업이익률(9.5%)보다 순이익률(9.0%)이 낮은 것은 이자비용 500,000원이 이자수익·처분이익 300,000원보다 컸기 때문입니다.</span><span>교재 Ch.15</span>
+      </div>
+    </div>
+
+    <!-- Slide 4: ROA와 ROE -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-4">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 04 / 10</span>
+        <span>ROA와 ROE</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-sack-dollar text-violet-600"></i> 가진 자산, 맡긴 자본 대비 얼마를 벌었나
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-3 text-[11px]">
+          <div class="p-3 bg-white border-2 border-violet-200 rounded-xl space-y-1.5">
+            <p class="font-bold text-violet-800 text-xs">ROA (총자산이익률, 5주차) = 당기순이익 ÷ 평균 총자산</p>
+            <div class="p-2 bg-slate-50 rounded font-mono">3,600,000 ÷ (19,300,000 + 23,400,000)/2<br>= 3,600,000 ÷ 21,350,000 = <strong class="text-violet-800">16.9%</strong></div>
+            <p><strong>경영자</strong>의 성적표. 빚이든 자본이든 회사가 굴린 <strong>모든 자산</strong>으로 얼마나 벌었나.</p>
+          </div>
+          <div class="p-3 bg-white border-2 border-violet-200 rounded-xl space-y-1.5">
+            <p class="font-bold text-violet-800 text-xs">ROE (자기자본이익률, 2주차) = 당기순이익 ÷ 평균 자기자본</p>
+            <div class="p-2 bg-slate-50 rounded font-mono">3,600,000 ÷ (9,300,000 + 13,900,000)/2<br>= 3,600,000 ÷ 11,600,000 = <strong class="text-violet-800">31.0%</strong></div>
+            <p><strong>주주</strong>의 성적표. 주주가 맡긴 돈 100원이 1년에 31원을 벌었습니다. 은행 예금 금리와 비교해 보세요.</p>
+          </div>
+        </div>
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-950 leading-relaxed">
+          <strong>왜 ROE(31.0%)가 ROA(16.9%)보다 클까?</strong> 분자는 같고 분모만 다릅니다. 자산 21,350,000원 중 주주 돈은 11,600,000원뿐이고 나머지는 <strong>빚</strong>입니다.
+          빌린 돈으로도 이익을 냈으니, 그 이익이 모두 주주 몫으로 돌아가 ROE가 커졌습니다. 부채가 0이면 ROE = ROA입니다.
+          <span class="block mt-1 text-[11px]">⚠ 기말 자기자본(13,900,000원)으로 나누면 25.9%로 낮아집니다. 연중 유상증자가 있었으므로 평균을 씁니다.</span>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        ROE는 워런 버핏이 가장 중시한다고 알려진 지표입니다. 다만 ROE가 높은 "이유"를 봐야 합니다 → 듀퐁 분석.
+      </div>
+    </div>
+
+    <!-- Slide 5: 듀퐁 분석: ROE를 세 조각으로 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-5">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 05 / 10</span>
+        <span>듀퐁 분석: ROE를 세 조각으로</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-sitemap text-violet-600"></i> ROE = 수익성 × 활동성 × 안정성(레버리지)
+        </h3>
+        <div class="p-3 bg-slate-50 border rounded-xl text-center font-mono text-[11px] sm:text-xs leading-loose">
+          <span class="font-bold">ROE</span> = <span class="px-1.5 py-0.5 bg-violet-100 rounded">순이익 ÷ 매출액</span> × <span class="px-1.5 py-0.5 bg-emerald-100 rounded">매출액 ÷ 평균 총자산</span> × <span class="px-1.5 py-0.5 bg-sky-100 rounded">평균 총자산 ÷ 평균 자기자본</span><br>
+          <span class="text-slate-400">(매출액과 총자산이 위아래로 약분되면 결국 순이익 ÷ 자기자본)</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5 items-center text-center text-[11px]">
+          <div class="col-span-1 p-2 bg-slate-800 text-white rounded-xl"><p class="text-[10px] opacity-80">ROE</p><p class="text-base font-extrabold">31.0%</p></div>
+          <div class="font-bold text-lg">=</div>
+          <div class="p-2 bg-violet-50 border-2 border-violet-300 rounded-xl"><p class="text-[10px] text-violet-800 font-bold">순이익률<br>(수익성)</p><p class="text-base font-extrabold">9.0%</p></div>
+          <div class="font-bold text-lg">×</div>
+          <div class="p-2 bg-emerald-50 border-2 border-emerald-300 rounded-xl"><p class="text-[10px] text-emerald-800 font-bold">총자산회전율<br>(활동성)</p><p class="text-base font-extrabold">1.87회</p></div>
+          <div class="font-bold text-lg">×</div>
+          <div class="p-2 bg-sky-50 border-2 border-sky-300 rounded-xl"><p class="text-[10px] text-sky-800 font-bold">재무레버리지<br>(부채 활용)</p><p class="text-base font-extrabold">1.84배</p></div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-2 text-[11px]">
+          <div class="p-2.5 bg-white border rounded-lg">매출 100원당 <strong>9원</strong>의 순이익을 남기고,</div>
+          <div class="p-2.5 bg-white border rounded-lg">자산 1원으로 매출을 <strong>1.87원</strong> 만들었으며,</div>
+          <div class="p-2.5 bg-white border rounded-lg">자본 1원에 빚을 보태 자산을 <strong>1.84원</strong>으로 키웠다.</div>
+        </div>
+        <p class="text-center text-xs">검산: 9.0% × 1.874 × 1.841 = <strong>31.0%</strong> ✔ &nbsp;|&nbsp; 앞의 두 조각을 곱하면 ROA: 9.0% × 1.874 = <strong>16.9%</strong></p>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        레버리지 = 평균 총자산 ÷ 평균 자기자본 = 21,350,000 ÷ 11,600,000. 부채비율이 높을수록 레버리지도 커집니다.
+      </div>
+    </div>
+
+    <!-- Slide 6: ROE를 높이는 세 갈래 길 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-6">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 06 / 10</span>
+        <span>ROE를 높이는 세 갈래 길</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-route text-violet-600"></i> 같은 ROE라도 버는 방식은 다르다
+        </h3>
+        <div class="grid sm:grid-cols-3 gap-2.5 text-[11px]">
+          <div class="p-3 bg-violet-50 border border-violet-200 rounded-xl"><p class="font-bold text-violet-800 text-xs mb-1">① 고마진형</p>적게 팔아도 <strong>많이 남긴다</strong>. 명품·제약·소프트웨어, 기술 우위가 있는 반도체(4차시 SK하이닉스).</div>
+          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl"><p class="font-bold text-emerald-800 text-xs mb-1">② 고회전형</p>적게 남겨도 <strong>많이, 빨리 판다</strong>. 할인점·편의점·도매(광교유통, 이마트).</div>
+          <div class="p-3 bg-sky-50 border border-sky-200 rounded-xl"><p class="font-bold text-sky-800 text-xs mb-1">③ 고레버리지형</p><strong>남의 돈</strong>을 많이 써서 키운다. 은행·리스·부동산 개발.</div>
+        </div>
+        <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-950 leading-relaxed">
+          <strong>생각해 보기 — 빚을 늘리면 ROE가 오른다?</strong> 광교유통이 순이익률·회전율은 그대로 두고 레버리지만 2.5배로 키우면 ROE는
+          9.0% × 1.874 × 2.5 = <strong>42.2%</strong>가 됩니다. 하지만 실제로는 이자비용이 늘어 순이익률이 떨어지고, 2차시의 부채비율·이자보상배율이 나빠집니다.
+          <strong>레버리지로 만든 ROE는 경기가 나빠지면 가장 먼저 무너집니다.</strong> 그래서 ROE는 반드시 쪼개 봐야 합니다.
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        이 계산은 "다른 조건이 같다면"이라는 단순 가정입니다. 실제로 부채를 늘리면 이자비용 때문에 순이익률도 함께 변합니다.
+      </div>
+    </div>
+
+    <!-- Slide 7: 이익과 현금을 함께 본다 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-7">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 07 / 10</span>
+        <span>이익과 현금을 함께 본다</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-link text-violet-600"></i> 수익성 비율 + 현금흐름표 = 더 정확한 진단 (11·12주차 연결)
+        </h3>
+        <table class="tb w-full text-[11px]">
+          <thead class="bg-slate-100 text-center"><tr><th>지표</th><th>계산</th><th>광교유통 2026</th><th>의미</th></tr></thead>
+          <tbody>
+            <tr><td class="font-bold">당기순이익</td><td>손익계산서</td><td class="n">3,600,000</td><td>발생기준 이익</td></tr>
+            <tr><td class="font-bold">영업활동 현금흐름</td><td>현금흐름표(11·12주차)</td><td class="n">3,400,000</td><td>실제로 들어온 영업 현금</td></tr>
+            <tr class="bg-violet-50"><td class="font-bold">이익의 질</td><td>영업CF ÷ 당기순이익</td><td class="n font-bold">0.94배</td><td>1에 가까울수록 이익이 현금으로 뒷받침됨</td></tr>
+            <tr class="bg-violet-50"><td class="font-bold">잉여현금흐름(FCF)</td><td>영업CF − 유형자산 취득 3,000,000</td><td class="n font-bold">400,000</td><td>설비투자 후 남은 현금</td></tr>
+          </tbody>
+        </table>
+        <div class="grid sm:grid-cols-2 gap-2 text-[11px]">
+          <div class="p-2.5 bg-white border rounded-lg"><strong>해석</strong> ROE 31%라는 높은 수익성에 비해 이익의 질 0.94배는 양호하지만, 매출채권·재고 증가(2차시)로 현금이 일부 묶였습니다. FCF는 400,000원으로 배당 1,000,000원을 다 대지 못했습니다.</div>
+          <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg"><strong>교훈</strong> 손익계산서의 이익률만 보면 "아주 잘 번 회사"지만, 현금흐름까지 보면 "<strong>잘 벌지만 현금 관리는 보완이 필요한 회사</strong>"입니다. 4차시에서도 영업CF와 FCF를 함께 봅니다.</div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        배당 1,000,000원은 FCF 400,000원에 기초 현금 등을 보태 지급했습니다(11주차 재무활동).
+      </div>
+    </div>
+
+    <!-- Slide 8: 비율분석의 한계 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-8">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 08 / 10</span>
+        <span>비율분석의 한계</span>
+      </div>
+      <div class="my-auto space-y-2.5">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> 비율을 믿기 전에 확인할 다섯 가지
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-2 text-[11px]"><div class="p-2.5 bg-white border rounded-lg"><strong class="text-violet-800">1. 업종이 다르면 기준도 다르다</strong> 유통업(고회전·저마진)과 반도체(저회전·고마진)를 같은 잣대로 보면 안 됩니다. 반드시 동종업계와 비교합니다.</div><div class="p-2.5 bg-white border rounded-lg"><strong class="text-violet-800">2. 회계정책 차이</strong> 감가상각 방법, 재고 원가흐름(선입선출·평균법), 연결 범위가 다르면 같은 실적도 비율이 달라집니다. 주석을 확인합니다.</div><div class="p-2.5 bg-white border rounded-lg"><strong class="text-violet-800">3. 한 시점의 사진</strong> 재무상태표는 12월 31일 하루의 모습입니다. 연말에 빚을 잠깐 갚아 비율을 좋게 꾸밀 수도 있습니다(분식과 구별되는 "윈도 드레싱").</div><div class="p-2.5 bg-white border rounded-lg"><strong class="text-violet-800">4. 과거의 숫자</strong> 재무제표는 지난해 성적표입니다. 경기 순환이 큰 업종은 한 해 비율로 미래를 단정하면 위험합니다(4차시 SK하이닉스 2023년).</div><div class="p-2.5 bg-white border rounded-lg"><strong class="text-violet-800">5. 비율은 "질문"을 준다</strong> 비율이 이상하면 원인을 재무제표 본문·주석·사업보고서에서 찾아야 비로소 "답"이 됩니다.</div></div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        4차시에서는 이 다섯 가지를 실제 기업(삼성전자·SK하이닉스)에 적용해 봅니다.
+      </div>
+    </div>
+
+    <!-- Slide 9: 3차시 핵심 요약 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-9">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 09 / 10</span>
+        <span>핵심 요약 (Takeaways)</span>
+      </div>
+      <div class="my-auto space-y-3.5">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-bookmark text-blue-600"></i> 3차시 핵심 정리
+        </h3>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-start gap-2.5">
+            <span class="bg-violet-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">1</span>
+            <div>
+              <strong>이익률 3단계</strong> 매출총이익률 37.0% → 영업이익률 9.5% → 순이익률 9.0%. 영업이익률이 본업의 실력을 가장 잘 보여 줍니다.
+            </div>
+          </div>
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-start gap-2.5">
+            <span class="bg-violet-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">2</span>
+            <div>
+              <strong>ROA·ROE</strong> ROA 16.9%(평균 총자산), ROE 31.0%(평균 자기자본). 부채를 쓰면 ROE가 ROA보다 커집니다.
+            </div>
+          </div>
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-start gap-2.5">
+            <span class="bg-violet-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">3</span>
+            <div>
+              <strong>듀퐁 분석</strong> ROE 31.0% = 순이익률 9.0% × 총자산회전율 1.87회 × 레버리지 1.84배. 높은 ROE가 이익률·회전율·빚 중 어디서 왔는지 봅니다.
+            </div>
+          </div>
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-start gap-2.5">
+            <span class="bg-violet-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">4</span>
+            <div>
+              <strong>비율의 한계</strong> 업종·회계정책·시점·경기 순환을 고려하고, 현금흐름표(이익의 질 0.94배, FCF 400,000원)와 함께 봅니다.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        다음 4차시: DART에서 삼성전자와 SK하이닉스의 재무제표를 직접 찾아 비교 분석합니다.
+      </div>
+    </div>
+
+    <!-- Slide 10: 인터랙티브 퀴즈 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-10">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">SLIDE 10 / 10 · 퀴즈</span>
+        <span>3차시 점검</span>
+      </div>
+      <div class="my-auto">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-circle-question text-emerald-600"></i> [자가진단 퀴즈]
+        </h3>
+        <div class="bg-slate-50 p-4 rounded-xl border mb-3">
+          <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">
+            Q. A사의 매출액순이익률 5%, 총자산회전율 2.0회, 재무레버리지(평균 총자산 ÷ 평균 자기자본) 3.0배이다. A사의 ROE와 ROA는?
+          </p>
+          <div class="space-y-1.5">
+            <button onclick="checkQuiz(1, 'A', this)" class="q-btn-1 w-full text-left p-2.5 bg-white border rounded text-xs hover:bg-slate-100 transition">
+              A) ROE 10%, ROA 30%
+            </button>
+            <button onclick="checkQuiz(1, 'B', this)" class="q-btn-1 w-full text-left p-2.5 bg-white border rounded text-xs hover:bg-slate-100 transition">
+              B) ROE 30%, ROA 15%
+            </button>
+            <button onclick="checkQuiz(1, 'C', this)" class="q-btn-1 w-full text-left p-2.5 bg-white border rounded text-xs hover:bg-slate-100 transition">
+              C) ROE 30%, ROA 10%
+            </button>
+          </div>
+          <div id="q-feedback-1" class="hidden mt-2 p-2 rounded text-xs"></div>
+        </div>
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-center text-xs text-amber-950">
+          💡 ROA = 순이익률 × 총자산회전율, ROE = ROA × 레버리지
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        3차시 점검
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer class="text-center py-3 text-slate-400 text-xs border-t bg-white no-print">
+    수원대학교 경영공학대학 회계원리 © 2026
+  </footer>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 10;
+
+    function goToPage(page) {
+      if (page < 1 || page > totalPages) return;
+      document.querySelectorAll('.slide-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.page-btn').forEach(d => d.classList.remove('active'));
+
+      const target = document.getElementById(`page-${page}`);
+      if (target) target.classList.add('active');
+
+      const btns = document.querySelectorAll('.page-btn');
+      if (btns[page - 1]) btns[page - 1].classList.add('active');
+
+      currentPage = page;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextPage() { if (currentPage < totalPages) goToPage(currentPage + 1); }
+    function prevPage() { if (currentPage > 1) goToPage(currentPage - 1); }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextPage();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevPage();
+    });
+
+    const quizAnswers = {"1": {"ans": "C", "exp": "ROA = 5% × 2.0 = 10%, ROE = 10% × 3.0 = 30%. A사 ROE의 상당 부분이 높은 레버리지(부채)에서 나왔으므로 부채비율·이자보상배율을 함께 확인해야 합니다."}};
+
+    function checkQuiz(qNum, choice, btn) {
+      const btns = document.querySelectorAll(`.q-btn-${qNum}`);
+      const fb = document.getElementById(`q-feedback-${qNum}`);
+      btns.forEach(b => { b.className = `q-btn-${qNum} w-full text-left p-2.5 bg-white border rounded text-xs transition`; });
+      fb.classList.remove('hidden');
+
+      if (choice === quizAnswers[qNum].ans) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+        fb.className = "text-xs mt-2 p-2 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 block";
+        fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>정답입니다!</strong> ${quizAnswers[qNum].exp}`;
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+        fb.className = "text-xs mt-2 p-2 rounded bg-rose-50 text-rose-900 border border-rose-200 block";
+        fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> <strong>오답입니다!</strong> ${quizAnswers[qNum].exp}`;
+      }
+    }
+  </script>
+</body>
+</html>
