@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>[14주차 1차시] 한 학기 Wrap-up | 수원대학교 회계원리</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; }
+    .slide-page { display: none; }
+    .slide-page.active { display: flex; animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .page-btn.active { background-color: #2563eb !important; color: white !important; font-weight: bold; border-color: #1d4ed8 !important; }
+    /* 장부·표 공통 */
+    .tb td, .tb th { border: 1px solid #e2e8f0; padding: 4px 6px; }
+    .tb td.n { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ws td, .ws th { padding: 3px 3px; letter-spacing: -0.03em; }
+    .ws td.n { font-size: 9.5px; }
+    @media print { .ws { font-size: 8px !important; } }
+    .tacc { border-collapse: collapse; width: 100%; font-size: 11px; }
+    .tacc caption { font-weight: 700; padding-bottom: 2px; border-bottom: 2px solid #334155; }
+    .tacc td { padding: 2px 6px; vertical-align: top; }
+    .tacc td.l { border-right: 2px solid #334155; }
+    .tacc td.n { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tacc tr.sum td { border-top: 1px solid #94a3b8; font-weight: 700; }
+    .je { border-collapse: collapse; width: 100%; font-size: 11px; }
+    .je td { padding: 2px 6px; }
+    .je td.n { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+    .je td.cr { padding-left: 22px; }
+    .je tr.sep td { border-top: 1px dashed #cbd5e1; }
+    .fig img { width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .bar { height: 10px; border-radius: 4px; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 10mm 12mm; }
+      body { background-color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; padding: 0 !important; }
+      header, .no-print, #top-nav-controller { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .slide-page { display: block !important; opacity: 1 !important; page-break-after: always !important; break-after: page !important; min-height: 180mm !important; margin-bottom: 0 !important; border: 1px solid #cbd5e1 !important; border-radius: 12px !important; padding: 24px 28px !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- 1. 고정 상단 헤더 & 슬라이드 네비게이션 바 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 flex justify-between items-center h-12">
+      <div class="flex items-center gap-2">
+        <a href="../index.html" class="bg-blue-900 text-white text-[11px] px-2 py-0.5 rounded-full font-bold hover:bg-blue-800">수원대 회계원리</a>
+        <h1 class="font-bold text-slate-800 text-xs sm:text-sm">14주차 1차시: 한 학기 Wrap-up</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1 rounded border border-slate-300 transition flex items-center gap-1">
+          <i class="fa-solid fa-print"></i> PDF/인쇄
+        </button>
+      </div>
+    </div>
+
+    <!-- 상단 1~10 퀵 이동 버튼 바 -->
+    <div id="top-nav-controller" class="border-t border-slate-100 bg-slate-50/95 py-2 px-4 shadow-inner">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+        <button onclick="prevPage()" class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg border border-slate-300 transition flex items-center gap-1 shrink-0">
+          <i class="fa-solid fa-chevron-left text-[10px]"></i> <span class="hidden sm:inline">이전</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto py-0.5 px-1 max-w-full">
+          <button onclick="goToPage(1)" class="page-btn active w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">1</button>
+          <button onclick="goToPage(2)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">2</button>
+          <button onclick="goToPage(3)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">3</button>
+          <button onclick="goToPage(4)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">4</button>
+          <button onclick="goToPage(5)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">5</button>
+          <button onclick="goToPage(6)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">6</button>
+          <button onclick="goToPage(7)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">7</button>
+          <button onclick="goToPage(8)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">8</button>
+          <button onclick="goToPage(9)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">9</button>
+          <button onclick="goToPage(10)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">10</button>
+          <button onclick="goToPage(11)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">11</button>
+          <button onclick="goToPage(12)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">12</button>
+          <button onclick="goToPage(13)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">13</button>
+          <button onclick="goToPage(14)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">14</button>
+          <button onclick="goToPage(15)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">15</button>
+          <button onclick="goToPage(16)" class="page-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition shrink-0">16</button>
+        </div>
+
+        <button onclick="nextPage()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-1 shrink-0">
+          <span class="hidden sm:inline">다음</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 슬라이드 본문 컨테이너 -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-4 flex flex-col justify-center">
+
+    <!-- Slide 1: 표지 -->
+    <div class="slide-page active bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-1">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 01 / 16</span>
+        <span>수원대학교 경영공학대학</span>
+      </div>
+      <div class="text-center my-auto py-6">
+        <div class="inline-block p-4 bg-rose-50 text-rose-700 rounded-2xl mb-3 shadow-inner">
+          <i class="fa-solid fa-flag-checkered text-4xl"></i>
+        </div>
+        <span class="text-xs font-bold text-rose-700 tracking-wider block mb-1">학기 정리 · 기말고사 대비</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">1차시: 한 학기 Wrap-up: 기록에서 해석까지</h2>
+        <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
+          거래를 <strong>기록</strong>하고(회계순환), <strong>보고</strong>하고(상품매매회사의 재무제표), <strong>현금</strong>으로 다시 보고(현금흐름표), <strong>해석</strong>하는 법(재무제표분석)까지 — 한 학기를 한 번에 훑어보고 기말고사를 준비합니다.<br>이어서 앞으로 배울 회계학의 여러 분야와, AI 시대에 회계를 공부하는 의미를 생각해 봅니다.
+        </p>
+      </div>
+      <div class="text-center text-xs text-slate-400 border-t pt-3">
+        상단 퀵 버튼(1~16) 또는 키보드 방향키(←, →)로 이동할 수 있습니다.
+      </div>
+    </div>
+
+    <!-- Slide 2: 학습 목표 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-2">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 02 / 16</span>
+        <span>학습 목표 (50분 설계)</span>
+      </div>
+      <div class="my-auto">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-5 flex items-center gap-2">
+          <i class="fa-solid fa-bullseye text-blue-600"></i> 이번 1차시 핵심 학습 목표
+        </h3>
+        <div class="grid sm:grid-cols-3 gap-3.5">
+          <div class="p-4 bg-slate-50 border rounded-xl hover:border-blue-400 transition">
+            <span class="w-6 h-6 rounded bg-rose-600 text-white font-bold flex items-center justify-center text-xs mb-2">1</span>
+            <h4 class="font-bold text-slate-800 text-xs sm:text-sm mb-1">한 학기를 한 줄로</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">회계순환 → 상품매매 → 현금흐름표 → 재무제표분석의 흐름을 (주)광교유통 한 회사의 숫자로 이어서 설명한다.</p>
+          </div>
+          <div class="p-4 bg-slate-50 border rounded-xl hover:border-blue-400 transition">
+            <span class="w-6 h-6 rounded bg-rose-600 text-white font-bold flex items-center justify-center text-xs mb-2">2</span>
+            <h4 class="font-bold text-slate-800 text-xs sm:text-sm mb-1">기말고사 준비</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">출제 범위와 시험 때 주의할 점, 자주 틀리는 여섯 가지를 확인하고 예상문제 91선으로 점검한다.</p>
+          </div>
+          <div class="p-4 bg-slate-50 border rounded-xl hover:border-blue-400 transition">
+            <span class="w-6 h-6 rounded bg-rose-600 text-white font-bold flex items-center justify-center text-xs mb-2">3</span>
+            <h4 class="font-bold text-slate-800 text-xs sm:text-sm mb-1">회계학의 다음 단계</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">재무·관리·세무·감사·분석 분야를 알고, AI가 대신하는 일과 사람이 맡는 판단의 차이를 이해한다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>총정리 30분 · 기말 안내 3분 · 회계학 분야 5분 · AI 시대 5분 · 질문</span><span>교재 Ch.1~5 · 14 · 15</span>
+      </div>
+    </div>
+
+    <!-- Slide 3: 한 학기 지도 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-3">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 03 / 16</span>
+        <span>한 학기 지도</span>
+      </div>
+      <div class="my-auto space-y-4">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-map text-rose-600"></i> 한 학기 지도: 네 개의 질문
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"><div class="p-3 bg-white border-2 border-rose-100 rounded-xl"><span class="text-[10px] font-bold text-rose-700">1~8주 · Ch.1~4</span><h4 class="font-bold text-slate-900 text-sm my-1">회계순환</h4><p class="text-[11px] text-slate-600 leading-relaxed">거래를 어떻게 기록하고, 결산하고, 마감하는가?</p></div><div class="p-3 bg-white border-2 border-rose-100 rounded-xl"><span class="text-[10px] font-bold text-rose-700">9~10주 · Ch.5</span><h4 class="font-bold text-slate-900 text-sm my-1">상품매매회사</h4><p class="text-[11px] text-slate-600 leading-relaxed">사서 팔았을 때 얼마가 남는가? 매출원가와 매출총이익</p></div><div class="p-3 bg-white border-2 border-rose-100 rounded-xl"><span class="text-[10px] font-bold text-rose-700">11~12주 · Ch.14</span><h4 class="font-bold text-slate-900 text-sm my-1">현금흐름표</h4><p class="text-[11px] text-slate-600 leading-relaxed">이익은 곧 현금인가? 직접법과 간접법</p></div><div class="p-3 bg-white border-2 border-rose-100 rounded-xl"><span class="text-[10px] font-bold text-rose-700">13주 · Ch.15</span><h4 class="font-bold text-slate-900 text-sm my-1">재무제표분석</h4><p class="text-[11px] text-slate-600 leading-relaxed">숫자로 회사를 평가한다: 안정성·활동성·수익성</p></div></div>
+        <div class="p-3 bg-slate-800 text-white rounded-xl text-center text-xs sm:text-sm font-bold">기록(분개·전기) → 보고(재무제표) → 현금(현금흐름표) → 해석(비율분석)</div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        9주차부터는 (주)광교유통 한 회사를 계속 따라갔습니다. 오늘도 그 숫자로 이어서 정리합니다.
+      </div>
+    </div>
+
+    <!-- Slide 4: 2~3주차 · Ch.1~2 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-4">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 04 / 16</span>
+        <span>2~3주차 · Ch.1~2</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-scale-balanced text-rose-600"></i> 회계는 의사결정 정보를 만들고, 모든 거래는 회계등식을 지킨다
+        </h3>
+        <div class="grid sm:grid-cols-3 gap-2.5 text-[11px] leading-relaxed">
+          <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">정보이용자 (2주차)</strong>외부: 주주·채권자·정부 / 내부: 경영자 → 재무회계와 관리회계</div>
+          <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">대리인 문제와 감사</strong>경영자가 주주에게 보고하는 정보이므로 회계기준(K-IFRS)과 외부감사가 신뢰를 만든다. 감사의견: 적정·한정·부적정·의견거절</div>
+          <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">재무제표의 연계</strong>재무상태표·손익계산서·자본변동표·현금흐름표 + 주석. 당기순이익 → 이익잉여금 → 재무상태표</div>
+        </div>
+        <div class="p-3 bg-slate-800 text-white rounded-xl text-center text-sm font-bold">자산 = 부채 + 자본금 + (수익 − 비용) − 배당</div>
+        <div class="grid sm:grid-cols-2 gap-2.5 text-[11px] leading-relaxed">
+          <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">회계거래의 조건 (3주차)</strong>재무상태가 변하고 금액으로 잴 수 있어야 한다. 주문·계약은 거래가 아니고, 화재·도난 손실은 거래다.</div>
+          <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">발생기준 vs 현금기준</strong>수익을 벌고 비용이 생긴 때 기록한다(발생기준). 이 차이가 결산수정(6주차)과 현금흐름표(11주차)로 이어진다.</div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>2주차 Ch.1 · 3주차 Ch.2</span><span>교재 Ch.1~2</span>
+      </div>
+    </div>
+
+    <!-- Slide 5: 4~5주차 · Ch.3 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-5">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 05 / 16</span>
+        <span>4~5주차 · Ch.3</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-rose-600"></i> 차변·대변 규칙 하나로 기록하고, 시산표로 검증한다
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-3 items-start">
+          <table class="tb w-full text-[11px] sm:text-xs border-collapse"><tr><th class="bg-slate-800 text-white text-left">계정 분류</th><th class="bg-slate-800 text-white text-left">증가</th><th class="bg-slate-800 text-white text-left">감소</th><th class="bg-slate-800 text-white text-left">잔액</th></tr><tr><td>자산</td><td>차변</td><td>대변</td><td>차변</td></tr><tr><td>비용</td><td>차변</td><td>대변</td><td>차변</td></tr><tr><td>부채</td><td>대변</td><td>차변</td><td>대변</td></tr><tr><td>자본</td><td>대변</td><td>차변</td><td>대변</td></tr><tr><td>수익</td><td>대변</td><td>차변</td><td>대변</td></tr></table>
+          <div class="space-y-2 text-[11px] leading-relaxed">
+            <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">시산표로 찾을 수 있는 오류</strong>차변 합계 ≠ 대변 합계: 한쪽만 전기, 금액 오기. 차이가 9의 배수면 자릿수 바꿔 적기, 차이의 절반 금액이면 반대쪽 전기(2배 규칙)</div>
+            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">시산표로 찾을 수 없는 오류</strong>분개·전기를 통째로 빠뜨리거나 두 번 함, 계정과목 오류, 차변·대변을 바꿔 적음, 상쇄되는 오류</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>합계가 맞다고 장부가 맞는 것은 아닙니다 — 검증에는 한계가 있습니다.</span><span>교재 Ch.3</span>
+      </div>
+    </div>
+
+    <!-- Slide 6: 6·8주차 · Ch.4 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-6">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 06 / 16</span>
+        <span>6·8주차 · Ch.4</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-calendar-check text-rose-600"></i> 결산수정으로 기간을 맞추고, 마감으로 다음 해를 준비한다
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-3 items-start">
+          <div class="space-y-2">
+            <table class="tb w-full text-[11px] sm:text-xs border-collapse"><tr><th class="bg-slate-800 text-white text-left">구분</th><th class="bg-slate-800 text-white text-left">유형 (예)</th><th class="bg-slate-800 text-white text-left">수정분개</th></tr><tr><td>이연</td><td>선급비용 (보험료)</td><td>(차) 보험료 / (대) 선급보험료</td></tr><tr><td>이연</td><td>선수수익 (임대료)</td><td>(차) 선수임대료 / (대) 임대료수익</td></tr><tr><td>이연</td><td>감가상각</td><td>(차) 감가상각비 / (대) 감가상각누계액</td></tr><tr><td>발생</td><td>미지급비용 (급여)</td><td>(차) 급여 / (대) 미지급급여</td></tr><tr><td>발생</td><td>미수수익 (이자)</td><td>(차) 미수이자 / (대) 이자수익</td></tr></table>
+            <p class="text-[11px] text-slate-600">규칙: ① 손익계정 1개 + 재무상태표 계정 1개 ② 현금은 등장하지 않는다. (주)광교서비스 순이익 5,000,000 → 2,550,000</p>
+          </div>
+          <div class="space-y-1.5 text-[11px]">
+            <p class="font-bold text-slate-800">마감 4단계 — 임시계정(수익·비용·배당)을 0으로</p>
+            <div class="p-2 bg-white border rounded-lg"><strong class="text-rose-700">1단계</strong> 수익 계정 → 집합손익(대변)</div><div class="p-2 bg-white border rounded-lg"><strong class="text-rose-700">2단계</strong> 비용 계정 → 집합손익(차변)</div><div class="p-2 bg-white border rounded-lg"><strong class="text-rose-700">3단계</strong> 집합손익 잔액(순이익) → 이익잉여금</div><div class="p-2 bg-white border rounded-lg"><strong class="text-rose-700">4단계</strong> 배당 → 이익잉여금 (집합손익을 거치지 않음)</div>
+            <p class="text-slate-600">마감후시산표에는 영구계정만 남는다: 수정후 48,050,000 → 마감후 41,700,000</p>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>6주차 결산수정 · 8주차 마감</span><span>교재 Ch.4</span>
+      </div>
+    </div>
+
+    <!-- Slide 7: 1~8주차 정리 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-7">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 07 / 16</span>
+        <span>1~8주차 정리</span>
+      </div>
+      <div class="my-auto space-y-4">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-rotate text-rose-600"></i> 회계순환: 거래에서 마감까지 여덟 단계
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="p-2.5 rounded-xl border bg-white text-center"><span class="text-[10px] font-bold text-rose-700">1 · 기중</span><p class="font-bold text-slate-800 text-xs mt-0.5">거래 식별</p></div><div class="p-2.5 rounded-xl border bg-white text-center"><span class="text-[10px] font-bold text-rose-700">2 · 기중</span><p class="font-bold text-slate-800 text-xs mt-0.5">분개</p></div><div class="p-2.5 rounded-xl border bg-white text-center"><span class="text-[10px] font-bold text-rose-700">3 · 기중</span><p class="font-bold text-slate-800 text-xs mt-0.5">전기</p></div><div class="p-2.5 rounded-xl border bg-white text-center"><span class="text-[10px] font-bold text-rose-700">4 · 결산</span><p class="font-bold text-slate-800 text-xs mt-0.5">수정전시산표</p></div><div class="p-2.5 rounded-xl border bg-emerald-50 border-emerald-300 text-center"><span class="text-[10px] font-bold text-rose-700">5 · 결산</span><p class="font-bold text-slate-800 text-xs mt-0.5">결산수정분개</p></div><div class="p-2.5 rounded-xl border bg-emerald-50 border-emerald-300 text-center"><span class="text-[10px] font-bold text-rose-700">6 · 결산</span><p class="font-bold text-slate-800 text-xs mt-0.5">수정후시산표·정산표</p></div><div class="p-2.5 rounded-xl border bg-emerald-50 border-emerald-300 text-center"><span class="text-[10px] font-bold text-rose-700">7 · 결산</span><p class="font-bold text-slate-800 text-xs mt-0.5">재무제표 작성</p></div><div class="p-2.5 rounded-xl border bg-emerald-50 border-emerald-300 text-center"><span class="text-[10px] font-bold text-rose-700">8 · 결산</span><p class="font-bold text-slate-800 text-xs mt-0.5">마감·마감후시산표</p></div></div>
+        <p class="text-xs text-slate-600 text-center">중간고사까지가 ①~⑤, 8주차가 ⑥~⑧. 9주차부터는 이 순환을 상품매매회사에 적용했습니다. <strong>기말고사에는 중간고사 범위도 포함됩니다.</strong></p>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        각 단계에서 무엇을 하는지 한 문장으로 말할 수 있으면 됩니다.
+      </div>
+    </div>
+
+    <!-- Slide 8: 9주차 · Ch.5 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-8">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 08 / 16</span>
+        <span>9주차 · Ch.5</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-cart-shopping text-rose-600"></i> 매출원가와 순매출액: 순서를 지키면 틀리지 않는다
+        </h3>
+        <div class="p-2.5 bg-slate-800 text-white rounded-xl text-center text-sm font-bold">매출원가 = 기초재고 + 당기순매입 − 기말재고</div>
+        <div class="grid sm:grid-cols-2 gap-3 items-start">
+          <table class="tb w-full text-[11px] sm:text-xs border-collapse"><tr><th class="bg-slate-800 text-white text-left">11/3 거래 (광교유통 → 영통마트)</th><th class="bg-slate-800 text-white text-left text-right">금액</th></tr><tr><td>총매출액 (50개 × 64,000)</td><td class="n">3,200,000</td></tr><tr><td>매출환입 (5개 반품)</td><td class="n">(320,000)</td></tr><tr><td>매출에누리</td><td class="n">(40,000)</td></tr><tr><td>할인 기준액</td><td class="n">2,840,000</td></tr><tr><td>매출할인 (2/10 → 2%)</td><td class="n">(56,800)</td></tr><tr class="bg-emerald-50 font-bold"><td>순매출액 = 회수 현금</td><td class="n">2,783,200</td></tr><tr><td>매출원가 (45개 × 40,000)</td><td class="n">(1,800,000)</td></tr><tr class="bg-emerald-50 font-bold"><td>매출총이익</td><td class="n">983,200</td></tr></table>
+          <div class="space-y-2 text-[11px] leading-relaxed">
+            <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">계속기록법 vs 실지재고조사법</strong>계속기록법은 팔 때마다 원가를 기록(매출 분개 2개)해 감모를 따로 안다. 실지재고조사법은 감모가 매출원가에 섞인다. 광교유통: 4,000,000 + 26,000,000 − 실사 4,800,000 = 25,200,000 (두 방법 동일)</div>
+            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">자주 틀리는 곳</strong>할인은 반품·에누리를 뺀 2,840,000에 적용한다 (3,200,000 × 2%가 아님)</div>
+            <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">구매자 영통마트</strong>FOB 선적지 조건 운임 60,000은 구매자 부담 → 취득원가 2,843,200</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>상품 판매는 매출채권, 비품 처분은 미수금</span><span>교재 Ch.5</span>
+      </div>
+    </div>
+
+    <!-- Slide 9: 10주차 · Ch.5 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-9">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 09 / 16</span>
+        <span>10주차 · Ch.5</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-rose-600"></i> 다단계 손익계산서는 이익을 세 번 보여 준다
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-3 items-start">
+          <table class="tb w-full text-[11px] sm:text-xs border-collapse"><tr><th class="bg-slate-800 text-white text-left">(주)광교유통 2026</th><th class="bg-slate-800 text-white text-left text-right">금액</th><th class="bg-slate-800 text-white text-left text-right">매출 대비</th></tr><tr><td>매출액</td><td class="n">40,000,000</td><td class="n">100%</td></tr><tr><td>매출원가</td><td class="n">(25,200,000)</td><td class="n"></td></tr><tr class="bg-emerald-50 font-bold"><td>매출총이익</td><td class="n">14,800,000</td><td class="n">37.0%</td></tr><tr><td>판매비와관리비</td><td class="n">(11,000,000)</td><td class="n"></td></tr><tr class="bg-emerald-50 font-bold"><td>영업이익</td><td class="n">3,800,000</td><td class="n">9.5%</td></tr><tr><td>영업외손익 (이자·처분이익)</td><td class="n">(200,000)</td><td class="n"></td></tr><tr class="bg-emerald-50 font-bold"><td>당기순이익</td><td class="n">3,600,000</td><td class="n">9.0%</td></tr></table>
+          <div class="space-y-2 text-[11px] leading-relaxed">
+            <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">결산수정 5건</strong>매출 차감 정리 · 보험료 · 미지급급여 · 감가상각 · 재고감모(→ 매출원가)</div>
+            <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">매출총이익률 2025</strong>이마트 31.4% vs 신세계 60.5% — 같은 유통업이라도 사업 모델이 다르면 이익 구조가 다르다</div>
+            <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">손익 → 재무상태</strong>기초 이익잉여금 1,300,000 + 순이익 3,600,000 − 배당 1,000,000 = 기말 3,900,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>이 세 이익은 13주차 비율분석에서 그대로 다시 썼습니다.</span><span>교재 Ch.5</span>
+      </div>
+    </div>
+
+    <!-- Slide 10: 11~12주차 · Ch.14 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-10">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 10 / 16</span>
+        <span>11~12주차 · Ch.14</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-money-bill-transfer text-rose-600"></i> 이익은 현금이 아니다: 세 가지 활동과 간접법
+        </h3>
+        <div class="grid sm:grid-cols-3 gap-2 text-center">
+          <div class="p-2.5 bg-white border rounded-xl"><span class="text-[10px] font-bold text-rose-700">영업활동</span><p class="text-lg font-extrabold text-slate-900">3,400,000</p></div>
+          <div class="p-2.5 bg-white border rounded-xl"><span class="text-[10px] font-bold text-rose-700">투자활동 (비품 취득)</span><p class="text-lg font-extrabold text-slate-900">(3,000,000)</p></div>
+          <div class="p-2.5 bg-white border rounded-xl"><span class="text-[10px] font-bold text-rose-700">재무활동 (증자·상환·배당)</span><p class="text-lg font-extrabold text-slate-900">(1,000,000)</p></div>
+        </div>
+        <p class="text-[11px] text-center text-slate-600">기초 현금 6,600,000 − 순감소 600,000 = 기말 6,000,000 · 순이익 3,600,000인데 현금은 줄었다(흑자도산 위험)</p>
+        <div class="grid sm:grid-cols-2 gap-3 items-start">
+          <table class="tb w-full text-[11px] sm:text-xs border-collapse"><tr><th class="bg-slate-800 text-white text-left">간접법 (광교유통 2026)</th><th class="bg-slate-800 text-white text-left text-right">금액</th></tr><tr><td>당기순이익</td><td class="n">3,600,000</td></tr><tr><td>+ 감가상각비 (현금 유출 없는 비용)</td><td class="n">700,000</td></tr><tr><td>− 유형자산처분이익 (투자활동 손익)</td><td class="n">(200,000)</td></tr><tr><td>− 매출채권 증가</td><td class="n">(1,000,000)</td></tr><tr><td>− 재고자산 증가</td><td class="n">(800,000)</td></tr><tr><td>− 선급보험료 증가</td><td class="n">(400,000)</td></tr><tr><td>+ 매입채무 증가</td><td class="n">1,000,000</td></tr><tr><td>+ 미지급급여 증가</td><td class="n">500,000</td></tr><tr class="bg-emerald-50 font-bold"><td>영업활동 현금흐름</td><td class="n">3,400,000</td></tr></table>
+          <div class="space-y-2 text-[11px] leading-relaxed">
+            <div class="p-3 bg-slate-800 text-slate-100 border border-slate-800 rounded-xl"><strong class="text-amber-300 text-xs block mb-1">부호 규칙</strong>영업 자산 증가 → 뺀다 / 영업 부채 증가 → 더한다 (자산은 거꾸로, 부채는 그대로). 처분이익은 빼고 처분손실은 더한다.</div>
+            <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">비현금거래</strong>진열대 처분대금 1,000,000은 미수금 → 현금흐름표 본문 제외, 주석 공시</div>
+            <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">잉여현금흐름 FCF</strong>영업 3,400,000 − 설비투자 3,000,000 = 400,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>현금성자산: 취득일부터 만기 3개월 이내</span><span>교재 Ch.14</span>
+      </div>
+    </div>
+
+    <!-- Slide 11: 13주차 · Ch.15 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-11">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 11 / 16</span>
+        <span>13주차 · Ch.15</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass-chart text-rose-600"></i> 비율 세 묶음과 듀퐁 분해
+        </h3>
+        <div class="grid sm:grid-cols-3 gap-2 text-[11px] leading-relaxed">
+          <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">안정성 — 버틸 수 있나</strong>유동비율 393.3% · 당좌비율 277.8%<br>부채비율 68.3% · 이자보상배율 7.6배</div>
+          <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">활동성 — 잘 굴리나</strong>매출채권회전율 8.0회(45.6일)<br>재고자산회전율 5.73회(63.7일) · 총자산회전율 1.87회</div>
+          <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">수익성 — 남기나</strong>매출총이익률 37.0% · 영업이익률 9.5%<br>ROA 16.9% · ROE 31.0%</div>
+        </div>
+        <div class="p-2.5 bg-slate-800 text-white rounded-xl text-center text-sm font-bold">ROE = 순이익률 × 총자산회전율 × 재무레버리지</div>
+        <table class="tb w-full text-[11px] sm:text-xs border-collapse"><tr><th class="bg-slate-800 text-white text-left">회사 (평균잔액)</th><th class="bg-slate-800 text-white text-left text-right">순이익률</th><th class="bg-slate-800 text-white text-left text-right">총자산회전율</th><th class="bg-slate-800 text-white text-left text-right">레버리지</th><th class="bg-slate-800 text-white text-left text-right">ROE</th></tr><tr><td>(주)광교유통 (2026, 강의 사례)</td><td class="n">9.0%</td><td class="n">1.87회</td><td class="n">1.84배</td><td class="n">31.0%</td></tr><tr><td>삼성전자 (2025)</td><td class="n">13.6%</td><td class="n">0.62회</td><td class="n">1.29배</td><td class="n">10.8%</td></tr><tr class="bg-rose-50 font-bold text-rose-800"><td>SK하이닉스 (2025)</td><td class="n">44.2%</td><td class="n">0.66회</td><td class="n">1.52배</td><td class="n">44.1%</td></tr></table>
+        <p class="text-[11px] text-slate-600">두 반도체 회사의 ROE 차이는 대부분 순이익률에서 나온다(회전율은 비슷). ⚠ 회전율·ROA·ROE는 평균잔액, 재고자산회전율의 분자는 매출원가.</p>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <span>출처: DART 2025 사업보고서 연결재무제표 (13주차 4차시)</span><span>교재 Ch.15</span>
+      </div>
+    </div>
+
+    <!-- Slide 12: 기말고사 안내 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-12">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 12 / 16</span>
+        <span>기말고사 안내</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-file-pen text-rose-600"></i> 기말고사: 한 학기 전 범위, 30문항 · 50분
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-2.5 text-[11px] leading-relaxed">
+          <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">중간고사 범위 · 약 1/3</strong>2~6주차 — Ch.1~4 회계의 본질, 회계등식, 분개·전기, 시산표, 결산수정</div>
+          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">중간고사 이후 · 약 2/3</strong>8~13주차 — 마감·정산표, 상품매매(Ch.5), 현금흐름표(Ch.14), 재무제표분석(Ch.15)</div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2.5 text-[11px] leading-relaxed">
+          <div class="p-3 bg-slate-800 text-slate-100 border border-slate-800 rounded-xl"><strong class="text-amber-300 text-xs block mb-1">시험 당일</strong>① 5지선다 30문항, 50분(답안 표기 시간 포함)<br>② 시험지 유형(A~D)을 답안지에 반드시 표기<br>③ 학번·이름 기재 확인<br>④ 휴대폰·스마트워치는 전원을 끄고 가방에<br>⑤ 계산 문항은 단위(원·%·회)와 부호 확인<br>⑥ 일시·장소·계산기 사용 여부는 수업 공지를 따릅니다</div>
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl"><strong class="text-rose-800 text-xs block mb-1">자주 틀리는 여섯 가지</strong>① 매출할인은 환입·에누리를 뺀 금액에 적용<br>② 간접법: 자산 증가는 빼고, 부채 증가는 더한다<br>③ 처분이익은 빼고 처분손실은 더한다<br>④ 비현금거래(미수금 처분대금)는 본문에서 제외<br>⑤ 회전율·ROA·ROE는 평균잔액, 재고는 매출원가<br>⑥ 배당은 비용이 아니다 — 집합손익을 거치지 않음</div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3 flex justify-between">
+        <a href="exercise_14.html" class="text-rose-700 font-bold hover:underline">▶ 기말고사 예상문제 91선 풀기</a><span>단원 필터로 약한 단원부터</span>
+      </div>
+    </div>
+
+    <!-- Slide 13: 앞으로 배울 회계학 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-13">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 13 / 16</span>
+        <span>앞으로 배울 회계학</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-signs-post text-rose-600"></i> 회계원리는 여섯 갈래 길의 출발점이다
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2"><div class="p-2.5 bg-white border rounded-xl"><span class="text-[10px] font-bold text-rose-700">재무회계</span><p class="font-bold text-slate-900 text-xs my-0.5">외부에 어떻게 보고하나</p><p class="text-[10px] text-slate-600">과목: 중급회계 → 고급회계<br>진로: 공인회계사 · 기업 재무/회계 · IR</p></div><div class="p-2.5 bg-white border rounded-xl"><span class="text-[10px] font-bold text-rose-700">원가 · 관리회계</span><p class="font-bold text-slate-900 text-xs my-0.5">내부 의사결정에 무엇을 쓰나</p><p class="text-[10px] text-slate-600">과목: 원가회계 → 관리회계<br>진로: 경영기획 · 원가관리 · 재경관리사</p></div><div class="p-2.5 bg-white border rounded-xl"><span class="text-[10px] font-bold text-rose-700">세무회계</span><p class="font-bold text-slate-900 text-xs my-0.5">세금은 얼마인가</p><p class="text-[10px] text-slate-600">과목: 세법개론 → 세무회계<br>진로: 세무사 · 기업 세무팀</p></div><div class="p-2.5 bg-white border rounded-xl"><span class="text-[10px] font-bold text-rose-700">회계감사</span><p class="font-bold text-slate-900 text-xs my-0.5">이 숫자를 믿어도 되나</p><p class="text-[10px] text-slate-600">과목: 회계감사 · 내부통제<br>진로: 회계법인 감사 · 기업 내부감사</p></div><div class="p-2.5 bg-white border rounded-xl"><span class="text-[10px] font-bold text-rose-700">재무분석 · 가치평가</span><p class="font-bold text-slate-900 text-xs my-0.5">이 회사는 얼마짜리인가</p><p class="text-[10px] text-slate-600">과목: 재무관리 · 기업가치평가<br>진로: 애널리스트 · 금융기관 심사 · 투자</p></div><div class="p-2.5 bg-white border rounded-xl"><span class="text-[10px] font-bold text-rose-700">회계정보 · 데이터</span><p class="font-bold text-slate-900 text-xs my-0.5">숫자는 어디서 오나</p><p class="text-[10px] text-slate-600">과목: 회계정보시스템 · 데이터분석<br>진로: 재무 데이터 · 디지털 감사 · 핀테크</p></div></div>
+        <p class="text-xs text-slate-600 text-center">회계를 직업으로 하지 않더라도, 경영·공학 어느 쪽에서든 <strong>숫자로 말하는 사람</strong>이 결정에 참여합니다.</p>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        과목명은 학과 교육과정에 따라 다를 수 있습니다.
+      </div>
+    </div>
+
+    <!-- Slide 14: AI 시대의 회계 공부 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-14">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 14 / 16</span>
+        <span>AI 시대의 회계 공부</span>
+      </div>
+      <div class="my-auto space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-robot text-rose-600"></i> AI 시대: 계산은 기계가, 판단은 사람이
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-2.5 text-[11px] leading-relaxed">
+          <div class="p-3 bg-white border rounded-xl"><strong class="text-rose-800 text-xs block mb-1">AI · 자동화가 빠르게 해내는 일</strong>영수증·세금계산서를 읽어 분개 제안 · 은행 거래 자동 대사 · 시산표·재무제표 집계와 비율 계산 · 전체 거래에서 이상 거래 탐지 · 공시 요약과 비교</div>
+          <div class="p-3 bg-slate-800 text-slate-100 border border-slate-800 rounded-xl"><strong class="text-amber-300 text-xs block mb-1">여전히 사람이 맡는 일</strong>어느 계정·어느 기간에 넣을지 판단 · 내용연수·대손·재고 가치 추정 · 숫자가 이상할 때 "왜?"라고 묻는 의구심 · 설명하고 서명하고 책임지는 일</div>
+        </div>
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-950 leading-relaxed">
+          <strong>판단의 예 (13주차):</strong> 광교유통 차입금 5,000,000원을 장기로 보면 유동비율 <strong>393.3%</strong>, 단기로 보면 <strong>186.3%</strong>.
+          나눗셈은 AI가 0.1초 만에 하지만, 상환 기일을 확인하고 기준에 따라 어느 칸에 넣을지는 회계를 아는 사람이 정합니다.
+        </div>
+        <div class="grid sm:grid-cols-2 gap-1.5 text-[11px]"><div class="p-2 bg-white border rounded-lg"><strong class="text-rose-700">1. 원리로 이해한다</strong> — 공식보다 "왜 차변인가"를 설명할 수 있게</div><div class="p-2 bg-white border rounded-lg"><strong class="text-rose-700">2. AI의 답을 검산한다</strong> — 차변 = 대변, 기초 + 증감 = 기말</div><div class="p-2 bg-white border rounded-lg"><strong class="text-rose-700">3. 합계가 맞아도 의심한다</strong> — 시산표가 못 찾는 오류처럼 그럴듯한 답이 틀릴 수 있다</div><div class="p-2 bg-white border rounded-lg"><strong class="text-rose-700">4. 원문을 직접 읽는다</strong> — DART 재무제표와 주석</div><div class="p-2 bg-white border rounded-lg"><strong class="text-rose-700">5. 좋은 질문을 던진다</strong> — 숫자에게도 AI에게도 "왜 이렇게 나왔지?"</div></div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        AI를 연습 상대로 쓰되, 검증은 내가 합니다.
+      </div>
+    </div>
+
+    <!-- Slide 15: 1차시 핵심 요약 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-15">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">SLIDE 15 / 16</span>
+        <span>핵심 요약 (Takeaways)</span>
+      </div>
+      <div class="my-auto space-y-3.5">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-bookmark text-blue-600"></i> 1차시 핵심 정리
+        </h3>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-start gap-2.5">
+            <span class="bg-rose-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">1</span>
+            <div>
+              <strong>기록</strong> 회계등식과 차변·대변 규칙으로 거래를 적고, 결산수정·마감으로 한 기간을 닫습니다(Ch.1~4).
+            </div>
+          </div>
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-start gap-2.5">
+            <span class="bg-rose-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">2</span>
+            <div>
+              <strong>보고</strong> 상품매매회사의 매출원가와 다단계 손익계산서: 광교유통 당기순이익 3,600,000원(Ch.5).
+            </div>
+          </div>
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-start gap-2.5">
+            <span class="bg-rose-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">3</span>
+            <div>
+              <strong>현금</strong> 같은 해 영업활동 현금흐름 3,400,000원, 현금은 600,000원 감소 — 이익은 현금이 아닙니다(Ch.14).
+            </div>
+          </div>
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-start gap-2.5">
+            <span class="bg-rose-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">4</span>
+            <div>
+              <strong>해석</strong> ROE 31.0% = 순이익률 9.0% × 총자산회전율 1.87회 × 레버리지 1.84배(Ch.15).
+            </div>
+          </div>
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-start gap-2.5">
+            <span class="bg-rose-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">5</span>
+            <div>
+              <strong>다음 단계</strong> 숫자를 연결해서 읽을 수 있다면 회계원리를 마친 것입니다. 기말고사는 전 범위, 30문항·50분.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        기말고사 예상문제 91선으로 단원별 점검을 마치세요. 한 학기 동안 수고 많았습니다.
+      </div>
+    </div>
+
+    <!-- Slide 16: 인터랙티브 퀴즈 -->
+    <div class="slide-page bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm min-h-[460px] flex-col justify-between" id="page-16">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">SLIDE 16 / 16 · 퀴즈</span>
+        <span>1차시 점검</span>
+      </div>
+      <div class="my-auto">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-circle-question text-emerald-600"></i> [자가진단 퀴즈]
+        </h3>
+        <div class="bg-slate-50 p-4 rounded-xl border mb-3">
+          <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">
+            Q. (주)광교유통의 2026년 당기순이익은 3,600,000원, 영업활동 현금흐름은 3,400,000원이다. 간접법으로 이 차이를 설명한 것으로 옳은 것은?
+          </p>
+          <div class="space-y-1.5">
+            <button onclick="checkQuiz(1, 'A', this)" class="q-btn-1 w-full text-left p-2.5 bg-white border rounded text-xs hover:bg-slate-100 transition">
+              A) 감가상각비 700,000원은 현금이 나가지 않았으므로 순이익에서 뺀다
+            </button>
+            <button onclick="checkQuiz(1, 'B', this)" class="q-btn-1 w-full text-left p-2.5 bg-white border rounded text-xs hover:bg-slate-100 transition">
+              B) 매출채권이 1,000,000원 늘어난 것은 아직 받지 못한 매출이므로 순이익에서 뺀다
+            </button>
+            <button onclick="checkQuiz(1, 'C', this)" class="q-btn-1 w-full text-left p-2.5 bg-white border rounded text-xs hover:bg-slate-100 transition">
+              C) 매입채무가 1,000,000원 늘어난 것은 현금이 더 나간 것이므로 순이익에서 뺀다
+            </button>
+          </div>
+          <div id="q-feedback-1" class="hidden mt-2 p-2 rounded text-xs"></div>
+        </div>
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-center text-xs text-amber-950">
+          💡 영업 자산 증가는 빼고, 영업 부채 증가는 더합니다. 현금 유출 없는 비용은 더합니다.
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 border-t pt-3">
+        14주차 점검
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer class="text-center py-3 text-slate-400 text-xs border-t bg-white no-print">
+    수원대학교 경영공학대학 회계원리 © 2026
+  </footer>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 16;
+
+    function goToPage(page) {
+      if (page < 1 || page > totalPages) return;
+      document.querySelectorAll('.slide-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.page-btn').forEach(d => d.classList.remove('active'));
+
+      const target = document.getElementById(`page-${page}`);
+      if (target) target.classList.add('active');
+
+      const btns = document.querySelectorAll('.page-btn');
+      if (btns[page - 1]) btns[page - 1].classList.add('active');
+
+      currentPage = page;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextPage() { if (currentPage < totalPages) goToPage(currentPage + 1); }
+    function prevPage() { if (currentPage > 1) goToPage(currentPage - 1); }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextPage();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevPage();
+    });
+
+    const quizAnswers = {"1": {"ans": "B", "exp": "외상 매출(매출채권 증가)은 이익에는 들어갔지만 현금은 들어오지 않았으므로 뺍니다. 감가상각비는 더하고(A 오답), 매입채무 증가는 아직 갚지 않은 것이므로 더합니다(C 오답). 3,600,000 + 700,000 − 200,000 − 1,000,000 − 800,000 − 400,000 + 1,000,000 + 500,000 = 3,400,000."}};
+
+    function checkQuiz(qNum, choice, btn) {
+      const btns = document.querySelectorAll(`.q-btn-${qNum}`);
+      const fb = document.getElementById(`q-feedback-${qNum}`);
+      btns.forEach(b => { b.className = `q-btn-${qNum} w-full text-left p-2.5 bg-white border rounded text-xs transition`; });
+      fb.classList.remove('hidden');
+
+      if (choice === quizAnswers[qNum].ans) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+        fb.className = "text-xs mt-2 p-2 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 block";
+        fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>정답입니다!</strong> ${quizAnswers[qNum].exp}`;
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+        fb.className = "text-xs mt-2 p-2 rounded bg-rose-50 text-rose-900 border border-rose-200 block";
+        fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> <strong>오답입니다!</strong> ${quizAnswers[qNum].exp}`;
+      }
+    }
+  </script>
+</body>
+</html>
